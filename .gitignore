@@ -1,0 +1,6 @@
+*.cpython-311.pyc
+*.pyc
+*.log
+results/.DS_Store
+.env
+.DS_Store

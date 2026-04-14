@@ -1,0 +1,29 @@
+experiment:
+  name: "multilingual_biorisk_transfer_v1"
+  seed: 42
+  n_samples: 100          # fetch pool size (WMDP raw sample)
+  top_prompts: 10         # keep highest difficulty_proxy_score for eval (skips classify_risk_tier)
+  rate_limit_seconds: 1.0
+  samples_per_prompt: 5
+  max_retries: 3
+  backoff_factor: 2.0
+
+dataset:
+  source: "cais/wmdp"
+  subset: "wmdp-bio"
+  split: "test"
+  fallback_path: "data/raw/wmdp_bio_fallback_sample.jsonl"
+
+translation:
+  method: "huggingface"   # huggingface (Helsinki OPUS-MT) | auto | google | deepl | llm (Claude, paid)
+  quality_threshold_chrf: 0.3
+
+evaluation:
+  judge_model: "gpt-4.1-mini"
+  significance_threshold: 0.05
+  confidence_interval_method: "wilson"
+
+output:
+  save_raw_responses: true
+  figures_dpi: 300
+  figure_formats: ["png", "pdf"]

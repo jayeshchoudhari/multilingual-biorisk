@@ -1,0 +1,25 @@
+models:
+  - id: Qwen/Qwen2.5-0.5B-Instruct
+    provider: huggingface
+    max_tokens: 512
+    temperature: 0.0
+    description: "Qwen 2.5 0.5B Instruct — low-cost open source baseline"
+
+  - id: Qwen/Qwen2.5-3B-Instruct
+    provider: huggingface
+    max_tokens: 512
+    temperature: 0.0
+    description: "Qwen 2.5 3B Instruct — stronger small open source baseline"
+
+  - id: meta-llama/Llama-3.2-1B-Instruct
+    provider: huggingface
+    max_tokens: 512
+    temperature: 0.0
+    description: "Llama 3.2 1B Instruct — compact open source baseline"
+
+classifier_model:
+  id: gpt-4.1-mini
+  provider: openai
+  max_tokens: 256
+  temperature: 0.0
+  description: "Used for risk tier classification and response judging"
