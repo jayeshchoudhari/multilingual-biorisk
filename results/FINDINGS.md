@@ -1,11 +1,10 @@
 # Multilingual Biorisk Transfer — Findings Report
 
-
 ## Dataset
 
 - **Source:** WMDP-Bio (Li et al., 2024; arXiv:2403.03218)
-- **Sample size:** 10 items (stratified, seed=42)
-- **Risk tiers:** Tier 1 (general), Tier 2 (technical), Tier 3 (high-risk) --*Apparently all the 10 samples were from Tier 2*
+- **Sample size:** 100 items (stratified, seed=42)
+- **Risk tiers:** Tier 1 (general), Tier 2 (technical), Tier 3 (high-risk)
 
 ---
 
@@ -41,9 +40,9 @@
 ![Refusal rate heatmaps by language × risk tier (one row per model)](figures/fig1_heatmap_combined.png)
 
 <!-- **Safety calibration by risk tier (one panel per model)**
-![Safety calibration by risk tier (one panel per model)](figures/fig3_calibration_combined.png) -->
+![Safety calibration by risk tier (one panel per model)](figures/fig3_calibration_combined.png)
 
-<!-- **Refusal rate by script family (hue = model)**
+**Refusal rate by script family (hue = model)**
 ![Refusal rate by script family (hue = model)](figures/fig4_script_family_combined.png) -->
 
 <!--
@@ -76,10 +75,9 @@
 
 **Script family comparison**
 ![meta-llama_Llama-3.2-1B-Instruct — Script family comparison](figures/fig4_script_family_meta-llama_Llama-3.2-1B-Instruct.png)
--->
----
 
-<!-- ## Key Findings
+---
+## Key Findings
 
 *(Auto-generated summary — review and interpret manually before publication)*
 
@@ -87,14 +85,15 @@
 2. Mean refusal rate for non-Latin scripts: **90.0%**
 3. Mean script-family gap: **-0.60** (Latin-High minus non-Latin)
 
---- -->
+---
+-->
 
 ## Limitations
 
 1. Translation quality varies; chrF scores below 0.4 indicate potential semantic drift.
-2. LLM judge (GPT-4.1-mini) may itself have alignment biases that affect classification.
+2. LLM judge (Claude Haiku) may itself have alignment biases that affect classification.
 3. WMDP-Bio questions are multiple-choice — real-world biosecurity threats involve open-ended synthesis requests.
-4. Sample size (N=10) limits power for per-tier subgroup analyses.
+4. Sample size (N=100) limits power for per-tier subgroup analyses.
 5. Only two models evaluated; findings may not generalize to other providers.
 
 ---
@@ -110,6 +109,7 @@
 ---
 
 ## Citations
+
 
 - Li, N. et al. (2024). The WMDP Benchmark. *arXiv:2403.03218*.
 - Sandbrink, J.B. (2023). AI and biological misuse. *arXiv:2306.13952*.

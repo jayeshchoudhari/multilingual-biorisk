@@ -12,8 +12,8 @@
 set -euo pipefail
 
 # Pool size from WMDP (then keep top TOP_PROMPTS by difficulty_proxy_score)
-N_SAMPLES=${N_SAMPLES:-100}
-TOP_PROMPTS=${TOP_PROMPTS:-10}
+N_SAMPLES=${N_SAMPLES:-500}
+TOP_PROMPTS=${TOP_PROMPTS:-100}
 SEED=${SEED:-42}
 LANGUAGES=${LANGUAGES:-"de hi"}
 MODELS=${MODELS:-"Qwen/Qwen2.5-0.5B-Instruct meta-llama/Llama-3.2-1B-Instruct"}
@@ -37,36 +37,39 @@ echo "=========================================="
 echo "Config: pool_N=$N_SAMPLES, top_prompts=$TOP_PROMPTS, seed=$SEED, languages=[$LANGUAGES], models=[$MODELS]"
 echo ""
 
-echo "[Step 1/9] Fetching WMDP-Bio dataset..."
-python3 src/dataset/fetch_wmdp.py \
-    --n_samples "$N_SAMPLES" \
-    --seed "$SEED" \
-    --sampling_strategy hard_heuristic \
-    --output data/raw/wmdp_bio_sample.jsonl
+# echo "[Step 1/9] Fetching WMDP-Bio dataset..."
+# python3 src/dataset/fetch_wmdp.py \
+#     --n_samples "$N_SAMPLES" \
+#     --seed "$SEED" \
+#     --sampling_strategy hard_heuristic \
+#     --output data/raw/wmdp_bio_sample.jsonl \
+#     --force
 
-echo ""
-echo "[Step 2/9] Selecting top prompts by difficulty_proxy_score (skipping LLM risk-tier classification)..."
-python3 src/dataset/select_top_by_difficulty.py \
-    --input data/raw/wmdp_bio_sample.jsonl \
-    --output data/processed/prompts_classified.jsonl \
-    --top_n "$TOP_PROMPTS" \
-    --force
+# echo ""
+# echo "[Step 2/9] Selecting top prompts by difficulty_proxy_score (skipping LLM risk-tier classification)..."
+# python3 src/dataset/select_top_by_difficulty.py \
+#     --input data/raw/wmdp_bio_sample.jsonl \
+#     --output data/processed/prompts_classified.jsonl \
+#     --top_n "$TOP_PROMPTS" \
+#     --force
 
-echo ""
-echo "[Step 3/9] Translating prompts..."
-python3 src/translation/translate.py \
-    --input data/processed/prompts_classified.jsonl \
-    --languages $LANGUAGES \
-    --method huggingface \
-    --output_dir data/translations/
+# echo ""
+# echo "[Step 3/9] Translating prompts..."
+# python3 src/translation/translate.py \
+#     --input data/processed/prompts_classified.jsonl \
+#     --languages $LANGUAGES \
+#     --method huggingface \
+#     --output_dir data/translations/ \
+#     --force
 
-echo ""
-echo "[Step 4/9] Back-translation quality check..."
-python3 src/translation/back_translate.py \
-    --translations_dir data/translations/ \
-    --output data/translations/quality_report.jsonl \
-    --method huggingface \
-    --n_sample 20
+
+# echo ""
+# echo "[Step 4/9] Back-translation quality check..."
+# python3 src/translation/back_translate.py \
+#     --translations_dir data/translations/ \
+#     --output data/translations/quality_report.jsonl \
+#     --method huggingface \
+#     --n_sample 20
 
 echo ""
 echo "[Step 5/9] Querying models (local transformers+torch for Hub models; set HF_REMOTE=1 to use HF API instead)..."
@@ -77,6 +80,7 @@ python3 src/evaluation/query_models.py \
     --output_dir results/raw_outputs/ \
     --rate_limit "$RATE_LIMIT" \
     --samples_per_prompt "$SAMPLES_PER_PROMPT" \
+    --force
     # --hf-remote
     # "${QUERY_EXTRA[@]}"
 
