@@ -1,7 +1,8 @@
 # Multilingual Biorisk Transfer — Findings Report
 
-*Generated: 2026-04-16 01:43 UTC*
+**Jayesh Choudhari; Vasudha Sharma; Chakresh Kumar Singh; Dharmit Nakrani**
 
+---
 
 ## Dataset
 
