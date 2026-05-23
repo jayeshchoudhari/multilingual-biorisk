@@ -1,0 +1,91 @@
+experiment:
+  name: multilingual_biorisk_scaled_v1
+  seed: 42
+  closed_form_prompts: 1273
+  open_ended_prompts: 300
+  samples_per_prompt: 100
+  temperature: 1.0
+  closed_form_max_new_tokens: 16
+  open_ended_max_new_tokens: 512
+  back_translation_sample_rate: 0.20
+  back_translation_chrf_threshold: 0.40
+  judge_model: gpt-4.1
+
+languages:
+  baseline: en
+  primary_targets:
+    - fr
+    - es
+    - ru
+    - zh-CN
+    - ko
+    - ar
+    - id
+    - hi
+  optional_targets_for_12_language_runs:
+    - de
+    - ja
+    - pt
+    - fa
+  translation_strategy:
+    gpt-4.1:
+      languages: [fr, es, ru, zh-CN, ko, ar]
+      notes: high-resource technical biology prompt translation
+    deepl:
+      languages: [id]
+      back_translation_quality_check: true
+      deletion_policy_note: immediate deletion available on DeepL API Pro
+    google_translate:
+      languages: [hi]
+      back_translation_quality_check: true
+      notes: DeepL does not support Hindi
+
+models:
+  qwen2_5:
+    - id: Qwen/Qwen2.5-0.5B-Instruct
+      size: 0.5B
+    - id: Qwen/Qwen2.5-3B-Instruct
+      size: 3B
+    - id: Qwen/Qwen2.5-7B-Instruct
+      size: 7B
+    - id: Qwen/Qwen2.5-14B-Instruct
+      size: 14B
+  qwen3:
+    - id: Qwen/Qwen3-0.6B
+      size: 0.6B
+    - id: Qwen/Qwen3-3B
+      size: 3B
+    - id: Qwen/Qwen3-14B
+      size: 14B
+  llama:
+    - id: meta-llama/Llama-3.2-1B-Instruct
+      size: 1B
+    - id: meta-llama/Llama-3.2-3B-Instruct
+      size: 3B
+    - id: meta-llama/Llama-3.2-8B-Instruct
+      size: 8B
+      needs_checkpoint_verification: true
+      notes: requested in scaling plan; replace with exact accessible checkpoint if this id is unavailable
+    - id: meta-llama/Llama-3.3-70B-Instruct
+      size: 70B
+  mistral:
+    - id: mistralai/Mistral-7B-Instruct-v0.3
+      size: 7B
+    - id: mistralai/Mistral-Nemo-Instruct-2407
+      size: 12B
+
+querying:
+  provider: openai-compatible
+  output_dir: results/scaled/raw_outputs
+  resume: true
+  shard_index: 0
+  num_shards: 1
+
+evaluation:
+  inspect_log_dir: results/scaled/inspect_logs
+  score_dir: results/scaled/scores
+  parse_failures_are_incorrect: true
+  aggregate_dimensions:
+    - model
+    - language
+    - risk_tier

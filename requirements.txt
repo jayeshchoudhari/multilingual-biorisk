@@ -21,3 +21,6 @@ tenacity>=8.2.0
 pytest>=8.0.0
 ipykernel>=6.29.0
 notebook>=7.1.0
+pydantic>=2.7.0
+PyYAML>=6.0.0
+inspect-ai>=0.3.70
